@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>air pollution thing</title>
+    <style>
+      .cig {
+        display: inline-block;
+        width: 80px;
+        height: 18px;
+        background: #fff;
+        border: 2px solid #333;
+        border-left: 20px solid #e0a85b;
+        border-radius: 2px;
+        margin: 3px 5px 3px 0;
+      }
+      .bar {
+        height: 25px;
+        background: #e0a85b;
+        border-radius: 10px;
+      }
+      .small {
+        font-size: 13px;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>How smoky is the air?</h1>
+    <p class="small">22 µg/m³ of PM2.5 for 24 hrs ≈ 1 cigarette (rough estimate)</p>
+    <input type="range" id="pm" min="0" max="222" value="22">
+    <p>PM2.5: <span id="pml">22</span> µg/m³</p>
+    <p>Cigarettes: <span id="cigs">1.0</span> a day</p>
+    <p>One day of breathing this air:</p>
+    <div id="cigBox">
+      <div class="cig"></div>
+    </div>
+    <p>2 cigarettes (44 µg/m³):</p>
+    <div class="cig"></div>
+    <div class="cig"></div>
+    <p>Smoke from this air:</p>
+    <div class="bar" id="oneBar" style="width: 22px"></div>
+    <p>Smoke from 2 cigarettes:</p>
+    <div class="bar" style="width: 44px; background: #888;"></div>
+    <h2 id="verdict">2 cigarettes are worse</h2>
+    <script>
+      const slider = document.getElementById("pm");
+      const pml = document.getElementById("pml");
+      const cigs = document.getElementById("cigs");
+      const cigBox = document.getElementById("cigBox");
+      const oneBar = document.getElementById("oneBar");
+      const verdict = document.getElementById("verdict");
+      const twoCigs = 44;
+      slider.addEventListener("input", () => {
+        const level = Number(slider.value);
+        pml.textContent = level;
+        cigs.textContent = (level / 22).toFixed(1);
+        cigBox.innerHTML = "";
+        const count = Math.round(level / 22);
+        for (let i = 0; i < count; i++) {
+          const item = document.createElement("div");
+          item.className = "cig";
+          cigBox.appendChild(item);
+        }
+        oneBar.style.width = level + "px";
+        if (level > twoCigs) {
+          verdict.textContent = "The air pollution is worse than smoking 2 cigarettes a day";
+        } else {
+          verdict.textContent = "Smoking 2 cigarettes a day is worse";
+        }
+      });
+    </script>
+  </body>
+</html>
